@@ -88,6 +88,11 @@ export default function DashboardPage() {
             <h1 className="text-2xl font-bold text-gray-900">FastBreak Player Insights</h1>
             <p className="text-sm text-gray-500">Welcome, {user?.name}!</p>
           </div>
+          {/* 
+            This comment disables the ESLint rule for this specific line.
+            We must use a standard <a> tag here for the Auth0 logout redirect to work correctly.
+          */}
+          {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
           <a href="/api/auth/logout" className="text-sm font-medium text-red-600 hover:text-red-800">
             Logout
           </a>

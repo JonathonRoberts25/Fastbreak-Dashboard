@@ -1,27 +1,38 @@
-// app/dashboard/page.tsx
+/**
+ * This file defines the dashboard page. It also a client
+ * component that handles user authentification. While user
+ * authentification is successful, the file fetches player data.
+ */
+
 'use client';
 
-// IMPORTANT: We are NOT importing withPageAuthRequired
 import { useUser } from '@auth0/nextjs-auth0/client';
 import { useEffect, useState } from 'react';
 import { PlayerStats } from '@/types';
 
-// Import our widget components
+// Imports widget components
 import PlayerLeaderboard from '@/components/PlayerLeaderboard';
 import ShootingEfficiencyChart from '@/components/ShootingEfficiencyChart';
 
-// We are now exporting the component directly
+/**
+ * The DashboardPage component is the primary interface for authenticated users.
+ * It checks the user's authentication status using the `useUser` hook. It will 
+ * Redirect unauthenticated users back to the login page. If authentification is 
+ * successful, it fetches player statistics from mock data. This component also 
+ * Manages loading and error states for authentication and data fetching. Then, it
+ * displays the dashboard UI and its child components (charts and leaderboards).
+ */
 export default function DashboardPage() {
-  // We use useUser to check for authentication status
+  // Uses useUser to check for authentication status
   const { user, error: userError, isLoading: isUserLoading } = useUser();
   
-  // State for our player data
+  // States for player data
   const [stats, setStats] = useState<PlayerStats[]>([]);
   const [loadingData, setLoadingData] = useState(true);
   const [dataError, setDataError] = useState<string | null>(null);
 
   useEffect(() => {
-    // Only fetch data if the user has been loaded
+    // Fetches data omly if the user has been loaded
     if (!isUserLoading && user) {
       async function fetchPlayerStats() {
         try {
@@ -40,14 +51,14 @@ export default function DashboardPage() {
       }
       fetchPlayerStats();
     }
-  }, [isUserLoading, user]); // Re-run this effect when the user's loading status changes
+  }, [isUserLoading, user]); // Re-runs useEffect when the user's loading status changes
 
-  // First, handle the authentication loading state
+  // Handles the authentication loading state
   if (isUserLoading) {
     return <div className="flex items-center justify-center min-h-screen">Checking authentication...</div>;
   }
 
-  // Handle the case where the user is NOT logged in (this is our manual protection)
+  // Handles the case where the user is NOT logged in
   if (!user) {
     if (typeof window !== 'undefined') {
         window.location.href = '/api/auth/login';
@@ -59,7 +70,7 @@ export default function DashboardPage() {
     return <div className="flex items-center justify-center min-h-screen text-red-500">Error: {userError.message}</div>;
   }
 
-  // Now, handle the data loading state
+  // Handles the data loading state
   if (loadingData) {
     return <div className="flex items-center justify-center min-h-screen">Loading Dashboard Data...</div>;
   }
@@ -68,7 +79,7 @@ export default function DashboardPage() {
     return <div className="flex items-center justify-center min-h-screen text-red-500">Error: {dataError}</div>;
   }
 
-  // If we get here, the user is logged in and data is loaded
+  // Verifies user is logged in and data is loaded
   return (
     <div className="min-h-screen bg-gray-50">
       <header className="bg-white shadow-sm">

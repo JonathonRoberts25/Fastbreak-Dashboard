@@ -1,4 +1,9 @@
-// components/PlayerLeaderboard.tsx
+/**
+ * A client component that renders a leaderboard for player statistics.
+ * Users can switch between different statistical categories to see the
+ * top 5 players for each category.
+ */
+
 'use client';
 
 import { useState } from 'react';

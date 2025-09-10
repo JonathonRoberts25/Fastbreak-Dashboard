@@ -1,4 +1,8 @@
-// components/ShootingEfficiencyChart.tsx
+/**
+ * This client component that renders a bar chart to visualize player shooting efficiency.
+ * It uses the Recharts library to compare Field Goal % and 3-Point % for each player.
+ */
+
 'use client';
 
 import { PlayerStats } from '@/types';
@@ -8,9 +12,15 @@ interface ChartProps {
   players: (PlayerStats & { first_name?: string; last_name?: string })[];
 }
 
+/**
+ * The ShootingEfficiencyChart component displays a dual-bar chart that compares
+ * FG% and 3P% for all players who have played at least one game.
+ * The player names are on the X-axis.
+ */
+
 export default function ShootingEfficiencyChart({ players }: ChartProps) {
   const chartData = players
-    .filter(p => p.games_played > 0) // Only include players who actually played
+    .filter(p => p.games_played > 0) // Only include players played atleast 1 game
     .map(player => ({
       name: `${player.first_name?.charAt(0)}. ${player.last_name}`,
       'FG%': parseFloat((player.fg_pct * 100).toFixed(1)),

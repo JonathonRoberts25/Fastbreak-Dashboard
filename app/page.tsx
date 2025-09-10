@@ -1,13 +1,24 @@
-// app/page.tsx
+/**
+ * This file Defines the homepage component for the application.
+ * This page provides a welcome message and an interactive component
+ *  for users to log in.
+ */
 
+
+/**
+ * The HomePage component renders the main page.
+ * It includes a link that directs users to the Auth0 universal login page, which
+ * redirects users to the dashboard upon successful authentication. If a user is
+ * already logged in, they will go straight to the dashboard.
+ */
 export default function HomePage() {
   return (
     <main className="flex min-h-screen flex-col items-center justify-center p-24 bg-gray-900 text-white">
       <h1 className="text-5xl font-extrabold mb-4">
-        FastBreak Player Insights
+        FastBreak Player Insights - Jonathon Roberts
       </h1>
       <p className="text-xl text-gray-300 mb-8">
-        Get exclusive stats for the Charlotte Hornets.
+        Get stats for the Charlotte Hornets.
       </p>
       <a
         href="/api/auth/login?returnTo=/dashboard" 

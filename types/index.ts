@@ -8,13 +8,13 @@ export interface PlayerStats {
   ast: number;
   stl: number;
   blk: number;
+  jersey_number:number;
   turnover: number;
   fg_pct: number;
   fg3_pct: number;
   ft_pct: number;
 }
 
-// We can also add a type for the player info itself
 export interface PlayerInfo {
   id: number;
   first_name: string;

@@ -33,6 +33,7 @@ export default function ShootingEfficiencyChart({ players }: ChartProps) {
       const initials = `${firstInitials}${lastInitial}`;
 
       return {
+        uniqueId: `${initials}-${player.jersey_number}`,
         axisLabel: initials,
         fullName: `${firstName} ${lastName}`,
         'FG%': parseFloat(fgPct.toFixed(1)),
@@ -44,11 +45,19 @@ export default function ShootingEfficiencyChart({ players }: ChartProps) {
   return (
     <div className="bg-white p-6 rounded-lg shadow-md h-96">
       <h2 className="text-xl font-semibold text-gray-700 mb-4">Shooting Efficiency</h2>
-      <p className="text-xs text-gray-400 text-center mb-4">Hover over a player&apos;s efficiency stats to see their name and shooting percentages</p>
+      <p className="text-xs text-gray-400 text-center mb-4">Hover over a players efficiency stats to see their name and shooting percentages</p>
       <ResponsiveContainer width="100%" height="90%">
         <BarChart data={chartData} margin={{ top: 5, right: 20, left: -10, bottom: 5 }}>
           <CartesianGrid strokeDasharray="3 3" vertical={false} />
-          <XAxis dataKey="axisLabel" stroke="#515050ff" fontSize={11} />
+          <XAxis  
+            dataKey="uniqueId"
+            tickFormatter={(tick) => {
+              const player = chartData.find(p => p.uniqueId === tick);
+              return player ? player.axisLabel : '';
+            }} 
+            stroke="#515050ff" 
+            fontSize={11} 
+          />
           <YAxis unit="%" stroke="#515050ff" fontSize={12} />
           <Tooltip 
           formatter={(value) => `${value}%`}
@@ -60,7 +69,7 @@ export default function ShootingEfficiencyChart({ players }: ChartProps) {
           }} 
           labelStyle={{ color: '#292b2bff'}}
           cursor={{ fill: 'rgba(239, 246, 255, 0.5)' }} />
-          <Legend />
+          <Legend verticalAlign="top" align="right" />
           <Bar dataKey="FG%" fill="#3b82f6" name="Field Goal %" radius={[4, 4, 0, 0]} />
           <Bar dataKey="3P%" fill="#8b5cf6" name="3-Point %" radius={[4, 4, 0, 0]} />
         </BarChart>

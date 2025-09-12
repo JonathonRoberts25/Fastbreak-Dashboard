@@ -44,7 +44,7 @@ export default function ShootingEfficiencyChart({ players }: ChartProps) {
   return (
     <div className="bg-white p-6 rounded-lg shadow-md h-96">
       <h2 className="text-xl font-semibold text-gray-700 mb-4">Shooting Efficiency</h2>
-      <p className="text-xs text-gray-400 text-center mb-4">Hover over a player's efficiency stats to see their name and shooting percentages</p>
+      <p className="text-xs text-gray-400 text-center mb-4">Hover over a player&apos;s efficiency stats to see their name and shooting percentages</p>
       <ResponsiveContainer width="100%" height="90%">
         <BarChart data={chartData} margin={{ top: 5, right: 20, left: -10, bottom: 5 }}>
           <CartesianGrid strokeDasharray="3 3" vertical={false} />

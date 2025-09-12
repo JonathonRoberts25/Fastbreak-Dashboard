@@ -32,7 +32,7 @@ export default function DashboardPage() {
   const [dataError, setDataError] = useState<string | null>(null);
 
   useEffect(() => {
-    // Fetches data omly if the user has been loaded
+    // Fetches data only if the user has been loaded
     if (!isUserLoading && user) {
       async function fetchPlayerStats() {
         try {
@@ -98,15 +98,15 @@ export default function DashboardPage() {
           </a>
         </div>
       </header>
-      
       <main className="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <div className="lg:col-span-2">
-            <ShootingEfficiencyChart players={stats} />
-          </div>
-          <div className="lg:col-span-1">
+        <div className="flex flex-col gap-6">
+          <div className="lg:w-1/2 mx-auto">
             <PlayerLeaderboard players={stats} />
           </div>
+          <div>
+            <ShootingEfficiencyChart players={stats} />
+          </div>
+          
         </div>
       </main>
     </div>

@@ -21,22 +21,45 @@ interface ChartProps {
 export default function ShootingEfficiencyChart({ players }: ChartProps) {
   const chartData = players
     .filter(p => p.games_played > 0) // Only include players played atleast 1 game
-    .map(player => ({
-      name: `${player.first_name?.charAt(0)}. ${player.last_name}`,
-      'FG%': parseFloat((player.fg_pct * 100).toFixed(1)),
-      '3P%': parseFloat((player.fg3_pct * 100).toFixed(1)),
-    }))
+    .map(player => {
+      const fgPct = (player.fg_pct || 0) * 100;
+      const fg3Pct = (player.fg3_pct || 0) * 100;
+
+      const firstName = player.first_name || '?';
+      const lastName = player.last_name || '';
+
+      const firstInitials = firstName.charAt(0);
+      const lastInitial = lastName.charAt(0);
+      const initials = `${firstInitials}${lastInitial}`;
+
+      return {
+        axisLabel: initials,
+        fullName: `${firstName} ${lastName}`,
+        'FG%': parseFloat(fgPct.toFixed(1)),
+        '3P%': parseFloat(fg3Pct.toFixed(1)),
+      };
+    })
     .sort((a, b) => b['FG%'] - a['FG%']);
 
   return (
     <div className="bg-white p-6 rounded-lg shadow-md h-96">
       <h2 className="text-xl font-semibold text-gray-700 mb-4">Shooting Efficiency</h2>
+      <p className="text-xs text-gray-400 text-center mb-4">Hover over a player's efficiency stats to see their name and shooting percentages</p>
       <ResponsiveContainer width="100%" height="90%">
         <BarChart data={chartData} margin={{ top: 5, right: 20, left: -10, bottom: 5 }}>
           <CartesianGrid strokeDasharray="3 3" vertical={false} />
-          <XAxis dataKey="name" stroke="#888888" fontSize={12} />
-          <YAxis unit="%" stroke="#888888" fontSize={12} />
-          <Tooltip formatter={(value) => `${value}%`} cursor={{ fill: 'rgba(239, 246, 255, 0.5)' }} />
+          <XAxis dataKey="axisLabel" stroke="#515050ff" fontSize={11} />
+          <YAxis unit="%" stroke="#515050ff" fontSize={12} />
+          <Tooltip 
+          formatter={(value) => `${value}%`}
+          labelFormatter={(label, payload) => {
+              if (payload && payload.length) {
+                return payload[0].payload.fullName;
+              }
+              return label;
+          }} 
+          labelStyle={{ color: '#292b2bff'}}
+          cursor={{ fill: 'rgba(239, 246, 255, 0.5)' }} />
           <Legend />
           <Bar dataKey="FG%" fill="#3b82f6" name="Field Goal %" radius={[4, 4, 0, 0]} />
           <Bar dataKey="3P%" fill="#8b5cf6" name="3-Point %" radius={[4, 4, 0, 0]} />

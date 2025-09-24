@@ -9,7 +9,7 @@ import { PlayerStats } from '@/types';
 import { BarChart, Bar, XAxis, YAxis, Tooltip, Legend, ResponsiveContainer, CartesianGrid } from 'recharts';
 
 interface ChartProps {
-  players: (PlayerStats & { first_name?: string; last_name?: string })[];
+  players: (PlayerStats & { first_name?: string; last_name?: string; mp?: number })[];
 }
 
 /**
@@ -38,6 +38,7 @@ export default function ShootingEfficiencyChart({ players }: ChartProps) {
         fullName: `${firstName} ${lastName}`,
         'FG%': parseFloat(fgPct.toFixed(1)),
         '3P%': parseFloat(fg3Pct.toFixed(1)),
+        mp: player.mp || 0,
       };
     })
     .sort((a, b) => b['FG%'] - a['FG%']);
@@ -62,11 +63,18 @@ export default function ShootingEfficiencyChart({ players }: ChartProps) {
           <Tooltip 
           formatter={(value) => `${value}%`}
           labelFormatter={(label, payload) => {
-              if (payload && payload.length) {
-                return payload[0].payload.fullName;
-              }
-              return label;
-          }} 
+            if (payload && payload.length) {
+              const data = payload[0].payload;
+              return (
+                <>
+                  <span style={{ fontWeight: 'bold' }}>{data.fullName}</span>
+                  <br />
+                  <span style={{ color: '#666' }}>{`Minutes Played: ${data.mp}`}</span>
+                </>
+              );
+            }
+            return label;
+          }}  
           labelStyle={{ color: '#292b2bff'}}
           cursor={{ fill: 'rgba(239, 246, 255, 0.5)' }} />
           <Legend verticalAlign="top" align="right" />
